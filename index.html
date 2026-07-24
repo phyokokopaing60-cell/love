@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff8fc7,#ffd1e8);
+  color:white;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+.container{
+  width:92%;
+  max-width:500px;
+  margin:auto;
+  padding:35px 0;
+  text-align:center;
+}
+
+h1{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:16px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  border-radius:25px;
+  padding:25px;
+  margin:20px 0;
+  box-shadow:0 8px 30px rgba(255,0,100,0.25);
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  font-size:18px;
+  text-align:center;
+  outline:none;
+  margin:10px 0;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin:8px 0;
+  border:none;
+  border-radius:15px;
+  background:white;
+  color:#ff4f9a;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(0.97);
+}
+
+.hidden{
+  display:none;
+}
+
+.photo{
+  width:100%;
+  border-radius:20px;
+  margin:12px 0;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.message{
+  background:rgba(255,255,255,0.2);
+  padding:20px;
+  border-radius:20px;
+  line-height:1.8;
+  font-size:16px;
+}
+
+.heart{
+  position:fixed;
+  font-size:25px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(100vh);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+#error{
+  color:#fff;
+  font-weight:bold;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PASSWORD PAGE -->
+<div id="login">
+
+  <h1>💗 Phyokokopaing ❤️ Myo Ma Ma Chun 💗</h1>
+
+  <div class="card">
+
+    <h2>🔐 Welcome My Love</h2>
+
+    <p>ကိုယ်တို့ရဲ့ အမှတ်တရကမ္ဘာထဲ ဝင်ဖို့ Code ထည့်ပါ 💕</p>
+
+    <input
+      type="password"
+      id="firstCode"
+      placeholder="Enter Secret Code"
+    >
+
+    <button onclick="checkFirstCode()">
+      💖 ဝင်မယ်
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+
+</div>
+
+
+<!-- MAIN MENU -->
+<div id="menu" class="hidden">
+
+  <h1>💗 Phyokokopaing ❤️ Myo Ma Ma Chun 💗</h1>
+
+  <p class="subtitle">
+    ကိုယ်တို့နှစ်ယောက်ရဲ့ အမှတ်တရလေးတွေ 🥰
+  </p>
+
+  <div class="card">
+
+    <button onclick="showPhotos()">
+      📸 အမှတ်တရဓာတ်ပုံများ ကြည့်ရန်
+    </button>
+
+    <button onclick="showMessage()">
+      💌 စာသားများ ဖတ်ရန်
+    </button>
+
+    <button onclick="showSecretLogin()">
+      🔒 လျှို့ဝှက်ချက်ကို ကြည့်ရန်
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- PHOTOS -->
+<div id="photos" class="hidden">
+
+  <h1>📸 Our Memories ❤️</h1>
+
+  <div class="card">
+
+<img src="Screenshot_2026-07-24-09-58-58-650_com.miui.gallery.jpg" class="photo">
+
+<img src="Screenshot_2026-07-24-09-59-21-133_com.miui.gallery.jpg" class="photo">
+
+<img src="Screenshot_2026-07-09-20-14-04-644_com.miui.gallery.jpg" class="photo">
+
+
+    <button onclick="backToMenu()">
+      ⬅️ နောက်သို့
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- MESSAGE -->
+<div id="message" class="hidden">
+
+  <h1>💌 For My Love</h1>
+
+  <div class="card">
+
+    <div class="message">
+
+      <b>ချစ်ရတဲ့ Myo Ma Ma Chun ရေ ❤️</b>
+
+      <br><br>
+
+      မင်းနဲ့တွေ့ဆုံခဲ့ရတာက
+      ကိုယ့်ဘဝရဲ့ အလှပဆုံးအမှတ်တရတွေထဲက
+      တစ်ခုပါ။ 🥺💗
+
+      <br><br>
+
+      မင်းနဲ့အတူရှိခဲ့တဲ့ အချိန်တိုင်းကို
+      ကိုယ်တန်ဖိုးထားတယ်။
+
+      <br><br>
+
+      ပျော်ရွှင်တဲ့အချိန်တွေရှိသလို
+      စိတ်ကောက်တာ၊ စိတ်ဆိုးတာတွေလည်း
+      ရှိခဲ့ပေမယ့် အဆုံးမှာတော့
+      ကိုယ်တို့နှစ်ယောက် အတူတူရှိနေကြတာကိုပဲ
+      ကိုယ်လိုချင်တယ်။ 🥺❤️
+
+      <br><br>
+
+      ကိုယ်တို့ရဲ့အချစ်က ဒီနေ့တင်မဟုတ်ဘဲ
+      နောက်နေ့တွေမှာလည်း
+      ဒီထက်ပိုပြီး လှပနေပါစေ။
+
+      <br><br>
+
+      <b>အမြဲတမ်း ချစ်နေမယ်နော် 💕</b>
+
+    </div>
+
+    <button onclick="backToMenu()">
+      ⬅️ နောက်သို့
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- SECRET LOGIN -->
+<div id="secretLogin" class="hidden">
+
+  <h1>🔒 Secret</h1>
+
+  <div class="card">
+
+    <p>လျှို့ဝှက်ချက်ကို ဖွင့်ဖို့ Code ထည့်ပါ 💗</p>
+
+    <input
+      type="password"
+      id="secondCode"
+      placeholder="Enter Secret Code"
+    >
+
+    <button onclick="checkSecondCode()">
+      🔓 ဖွင့်မယ်
+    </button>
+
+    <p id="secretError"></p>
+
+    <button onclick="backToMenu()">
+      ⬅️ နောက်သို့
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- SECRET MESSAGE -->
+<div id="secret" class="hidden">
+
+  <h1>💗 Our Special Day 💗</h1>
+
+  <div class="card">
+
+    <div class="message">
+
+      <h2>ကိုယ်တို့ရဲ့ Anniversary 💕</h2>
+
+      <br>
+
+      ဒီနေ့က ကိုယ်တို့နှစ်ယောက်အတွက်
+      အထူးနေ့လေးတစ်နေ့ပါ။ 🥺❤️
+
+      <br><br>
+
+      အတူတူဖြတ်သန်းခဲ့သမျှ
+      အချိန်တွေအတွက် ကျေးဇူးတင်ပါတယ်။
+
+      <br><br>
+
+      ရှေ့ဆက်မယ့်နေ့ရက်တိုင်းမှာလည်း
+      မင်းနဲ့အတူတူပဲ ဆက်လျှောက်ချင်တယ်။ 💗
+
+      <br><br>
+
+      <b>I Love You, Myo Ma Ma Chun ❤️</b>
+
+      <br><br>
+
+      <b>Forever & Always 🫶🏻</b>
+
+    </div>
+
+    <button onclick="backToMenu()">
+      ⬅️ နောက်သို့
+    </button>
+
+  </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function hideAll(){
+
+  document.getElementById("login").classList.add("hidden");
+
+  document.getElementById("menu").classList.add("hidden");
+
+  document.getElementById("photos").classList.add("hidden");
+
+  document.getElementById("message").classList.add("hidden");
+
+  document.getElementById("secretLogin").classList.add("hidden");
+
+  document.getElementById("secret").classList.add("hidden");
+
+}
+
+
+function checkFirstCode(){
+
+  let code =
+  document.getElementById("firstCode").value;
+
+  if(code === "2912004"){
+
+    hideAll();
+
+    document.getElementById("menu")
+    .classList.remove("hidden");
+
+  }else{
+
+    document.getElementById("error")
+    .innerText =
+    "Code မှားနေပါတယ် 😝❤️";
+
+  }
+
+}
+
+
+function showPhotos(){
+
+  hideAll();
+
+  document.getElementById("photos")
+  .classList.remove("hidden");
+
+}
+
+
+function showMessage(){
+
+  hideAll();
+
+  document.getElementById("message")
+  .classList.remove("hidden");
+
+}
+
+
+function showSecretLogin(){
+
+  hideAll();
+
+  document.getElementById("secretLogin")
+  .classList.remove("hidden");
+
+}
+
+
+function checkSecondCode(){
+
+  let code =
+  document.getElementById("secondCode").value;
+
+  if(code === "2222024"){
+
+    hideAll();
+
+    document.getElementById("secret")
+    .classList.remove("hidden");
+
+  }else{
+
+    document.getElementById("secretError")
+    .innerText =
+    "ကိုယ်တို့ရဲ့ Anniversary 💗";
+
+  }
+
+}
+
+
+function backToMenu(){
+
+  hideAll();
+
+  document.getElementById("menu")
+  .classList.remove("hidden");
+
+}
+
+
+function createHeart(){
+
+  let heart =
+  document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = "❤️";
+
+  heart.style.left =
+  Math.random() * 100 + "vw";
+
+  heart.style.animationDuration =
+  (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(
+    () => heart.remove(),
+    8000
+  );
+
+}
+
+
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
